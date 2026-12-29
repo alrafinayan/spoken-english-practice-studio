@@ -1,0 +1,10 @@
+const test=require("node:test"),assert=require("node:assert");
+const L=require("../logic.js");
+test("lessons and vocab are substantial",()=>{assert.ok(L.LESSONS.length>=6);assert.ok(L.VOCAB.length>=10);assert.ok(L.QUIZ.length>=10)});
+test("filter by level and search",()=>{assert.equal(L.filterLessons(L.LESSONS,"","Beginner").length,3);assert.equal(L.filterLessons(L.LESSONS,"interview")[0].id,"interview")});
+test("quiz scoring",()=>{const r=L.scoreQuiz(L.QUIZ.map(q=>q.answer));assert.equal(r.percent,100);assert.equal(L.scoreQuiz([]).correct,0)});
+test("leitner box moves",()=>{assert.equal(L.nextReviewBox(1,true),2);assert.equal(L.nextReviewBox(5,true),5);assert.equal(L.nextReviewBox(4,false),1)});
+test("review due dates",()=>{assert.equal(L.reviewDue(1,"2026-12-01T00:00:00Z","2026-12-03T00:00:00Z"),true);assert.equal(L.reviewDue(5,"2026-12-01T00:00:00Z","2026-12-03T00:00:00Z"),false)});
+test("streak counts consecutive days",()=>{assert.equal(L.streak(["2026-12-27","2026-12-28","2026-12-29"],"2026-12-29"),3);assert.equal(L.streak(["2026-12-20"],"2026-12-29"),0)});
+test("progress stats",()=>{const s=L.progressStats({completed:{intro:1},vocab:{v0:{box:4}},bestQuiz:80,practiceDates:["2026-12-29"]});assert.equal(s.lessonsDone,1);assert.equal(s.wordsKnown,1);assert.equal(s.bestQuiz,80)});
+test("vocab search matches Bangla and example",()=>{assert.equal(L.searchVocab(L.VOCAB,"আত্মবিশ্বাসী")[0].word,"confident");assert.ok(L.searchVocab(L.VOCAB,"discount").length>=1)});

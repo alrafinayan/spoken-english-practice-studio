@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoken English Practice Studio</title><meta name="description" content="A complete spoken-English practice app for Bangladeshi learners: graded lessons with dialogues, Bangla-meaning flashcards with spaced review, a grammar quiz with explanations, a shadowing timer, streaks and progress export — all offline."><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap"><h1>Spoken English Practice Studio</h1><p>A complete spoken-English practice app for Bangladeshi learners: graded lessons with dialogues, Bangla-meaning flashcards with spaced review, a grammar quiz with explanations, a shadowing timer, streaks and progress export — all offline.</p><nav><button data-tab="dashboard" class="active">Dashboard</button><button data-tab="lessons" class="">Lessons</button><button data-tab="vocab" class="">Vocabulary</button><button data-tab="quiz" class="">Quiz</button><button data-tab="speak" class="">Speaking</button></nav></div></header>
+<main class="wrap">
+<section class="view active" id="view-dashboard"><div class="grid" id="stats"></div>
+<div class="card"><h2>Today's practice plan</h2><p class="muted">10 minutes: shadow one lesson dialogue aloud, review 5 words, then take the quiz.</p>
+<div class="row"><button id="markToday">Mark today as practised</button><button class="secondary" id="exportBtn">Export progress (JSON)</button>
+<label class="shrink">Import <input type="file" id="importFile" accept=".json"></label></div><p id="streakLine" class="muted"></p></div></section>
+<section class="view" id="view-lessons"><div class="card"><div class="row"><input id="lessonSearch" placeholder="Search lessons, topics, goals…">
+<select id="levelFilter"><option>All</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></div><div id="lessonList"></div></section>
+<section class="view" id="view-vocab"><div class="card center"><div class="label">Flashcard — click to flip</div><div class="flash" id="flashWord"></div><p id="flashSub" class="muted"></p>
+<div class="row"><button class="secondary" id="prevCard">← Previous</button><button id="flipCard">Flip</button><button class="secondary" id="nextCard">Next →</button></div>
+<div class="row" style="margin-top:10px"><button id="knowBtn">I know this ✓</button><button class="danger" id="dontKnowBtn">Still learning</button></div></div>
+<div class="card"><input id="vocabSearch" placeholder="Search words, Bangla meanings, examples…"><div id="vocabTable"></div></div></section>
+<section class="view" id="view-quiz"><div class="card"><h2>Grammar & usage quiz</h2><p class="muted">10 questions with explanations. Your best score is saved.</p><div id="quizBox"></div>
+<button id="submitQuiz">Submit answers</button> <span id="quizResult"></span></div></section>
+<section class="view" id="view-speak"><div class="card"><h2>Shadowing timer</h2><p class="muted">Pick a lesson dialogue, read each line aloud, then shadow it at natural speed. Use the timer for a focused round.</p>
+<div class="flash" id="timerDisplay">02:00</div><div class="row"><button data-min="1">1 min</button><button data-min="2">2 min</button><button data-min="5">5 min</button><button class="secondary" id="stopTimer">Stop</button></div>
+<label style="margin-top:14px">Speaking checklist</label><div id="checklist"></div></div></section>
+</main><footer>Built by Al Rafi Nayan · Works offline · Your data stays in your browser</footer>
+<div id="toast"></div><script src="logic.js"></script><script src="app.js"></script></body></html>
